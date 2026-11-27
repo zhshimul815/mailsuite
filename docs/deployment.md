@@ -36,12 +36,12 @@ Do not rename these after setup. Email Routing rules target the Email Worker by 
 ### 1. Clone and install
 
 ```bash
-git clone https://github.com/YOUR_ORG/mailsuite.git
+git clone https://github.com/zhshimul815/mailsuite.git
 cd mailsuite
 npm install
 ```
 
-Replace `YOUR_ORG` with the organisation or user hosting the repository.
+If you cloned a fork, replace `zhshimul815` with the user or organisation hosting your fork.
 
 ### 2. Log in to Wrangler
 

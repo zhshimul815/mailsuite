@@ -13,9 +13,9 @@ MailSuite is a free, MIT-licensed, open-source, self-hosted business email and b
 
 ## Deploy
 
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/YOUR_ORG/mailsuite)
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/zhshimul815/mailsuite)
 
-> Replace `YOUR_ORG` with the GitHub organisation or user that hosts your fork before using the button. The button provisions the Worker, D1, R2, and Queues in your Cloudflare account. You still need to set the `APP_SECRET` and `SETUP_TOKEN` secrets and run the setup wizard — see [docs/deployment.md](docs/deployment.md).
+> The button deploys this repository. If you forked it, replace `zhshimul815` in the button URL with your own GitHub user or organisation first. The button provisions the Worker, D1, R2, and Queues in your Cloudflare account. You still need to set the `APP_SECRET` and `SETUP_TOKEN` secrets and run the setup wizard — see [docs/deployment.md](docs/deployment.md).
 
 Manual and AI-agent installs are documented below and in [docs/deployment.md](docs/deployment.md).
 
@@ -147,7 +147,7 @@ The admin overview shows free-tier meters (Workers requests, D1 storage, R2 stor
 Prerequisites: Node.js, Wrangler, a Cloudflare account, and a domain on Cloudflare. Full steps: [docs/deployment.md](docs/deployment.md).
 
 ```bash
-git clone https://github.com/YOUR_ORG/mailsuite.git
+git clone https://github.com/zhshimul815/mailsuite.git
 cd mailsuite
 npm install
 
