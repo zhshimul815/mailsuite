@@ -1,0 +1,24 @@
+name = "mailsuite-email"
+main = "workers/email.ts"
+compatibility_date = "2025-09-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Inbound Email Worker. Shares the app's D1 + R2 + inbound queue.
+# Replace the database_id placeholder with your D1 id (same as wrangler.toml).
+
+[[d1_databases]]
+binding = "DB"
+database_name = "mailsuite-db"
+database_id = "00000000-0000-0000-0000-000000000000"
+
+[[r2_buckets]]
+binding = "FILES"
+bucket_name = "mailsuite-files"
+
+[[queues.producers]]
+binding = "INBOUND_QUEUE"
+queue = "mailsuite-inbound"
+
+[vars]
+NEXT_PUBLIC_APP_URL = "https://mail.example.com"
+APP_NAME = "MailSuite"

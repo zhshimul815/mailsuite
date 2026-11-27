@@ -1,0 +1,9 @@
+node_modules/
+.next/
+.open-next/
+.wrangler/
+.wrangler-smoke/
+.dev.vars
+.dev.vars.*
+*.log
+.DS_Store

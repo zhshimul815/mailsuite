@@ -1,0 +1,70 @@
+name = "mailsuite"
+main = "cloudflare-worker.ts"
+compatibility_date = "2025-09-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Create these resources first (see README / docs/deployment.md):
+#   wrangler d1 create mailsuite-db
+#   wrangler r2 bucket create mailsuite-files
+#   wrangler queues create mailsuite-inbound mailsuite-outbound mailsuite-reminders mailsuite-dlq
+# Then replace the database_id placeholder below with your D1 id.
+
+[assets]
+binding = "ASSETS"
+directory = ".open-next/assets"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "mailsuite-db"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+[[r2_buckets]]
+binding = "FILES"
+bucket_name = "mailsuite-files"
+
+[[queues.producers]]
+binding = "INBOUND_QUEUE"
+queue = "mailsuite-inbound"
+
+[[queues.producers]]
+binding = "OUTBOUND_QUEUE"
+queue = "mailsuite-outbound"
+
+[[queues.producers]]
+binding = "REMINDERS_QUEUE"
+queue = "mailsuite-reminders"
+
+[[queues.consumers]]
+queue = "mailsuite-inbound"
+max_batch_size = 10
+max_retries = 3
+dead_letter_queue = "mailsuite-dlq"
+
+[[queues.consumers]]
+queue = "mailsuite-outbound"
+max_batch_size = 5
+max_retries = 3
+dead_letter_queue = "mailsuite-dlq"
+
+[[queues.consumers]]
+queue = "mailsuite-reminders"
+max_batch_size = 10
+max_retries = 3
+dead_letter_queue = "mailsuite-dlq"
+
+# Cloudflare Email Sending binding (PLAN §6.4). Requires Workers Paid.
+# Uncomment after enabling Email Sending for your account.
+# [[send_email]]
+# name = "SEND_EMAIL"
+
+[triggers]
+crons = ["*/10 * * * *", "0 3 * * *"]
+
+[vars]
+NEXT_PUBLIC_APP_URL = "https://mail.example.com"
+APP_NAME = "MailSuite"
+
+# Secrets (set with `wrangler secret put`, never commit):
+#   APP_SECRET   — random 32+ chars; encrypts stored API keys
+#   SETUP_TOKEN  — random token; gates first-run setup at /setup/<token>
